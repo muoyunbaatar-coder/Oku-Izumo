@@ -322,7 +322,19 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Hiragino Kaku
         <button class="home-cta" onclick="resetApp()" style="width:100%;justify-content:center;"><i class="ti ti-home" style="font-size:15px"></i> ホームに戻る</button>
       </div>
     </div>
+<!-- ACTIVE BOX -->
+<div class="page" id="page-active">
 
+  <div class="faq-pg">
+
+    <h2>利用中のボックス</h2>
+    <p>現在アクティブなプラン</p>
+
+    <div id="active-list"></div>
+
+  </div>
+
+</div>
     <!-- FAQ -->
     <div class="page" id="page-faq">
       <div class="faq-pg">
@@ -342,6 +354,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Hiragino Kaku
     <button class="nb active" id="nav-home" onclick="goPage('home')"><i class="ti ti-home"></i>ホーム</button>
     <button class="nb" id="nav-box" onclick="goPage('box')"><i class="ti ti-package"></i>ボックス</button>
     <button class="nb" id="nav-cart" onclick="goPage('cart')"><i class="ti ti-shopping-cart"></i>カート</button>
+    <button class="nb" id="nav-active" onclick="goPage('active')">
+  <i class="ti ti-bolt"></i>
+  Active
+</button>
     <button class="nb" id="nav-faq" onclick="goPage('faq')"><i class="ti ti-help-circle"></i>FAQ</button>
   </div>
 </div>
