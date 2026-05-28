@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="奥出雲＋">
+<meta name="theme-color" content="#166534">
+<title>奥出雲＋</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --g1:#166534;--g2:#16a34a;--g3:#22c55e;--g4:#dcfce7;--g5:#f0fdf4;
+  --text:#0f172a;--muted:#64748b;
+  --r:14px;--r2:20px;
+}
+html,body{height:100%;background:var(--g5);}
+body{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Hiragino Kaku Gothic ProN',sans-serif;max-width:430px;margin:0 auto;display:flex;flex-direction:column;min-height:100vh;min-height:-webkit-fill-available;}
+.app{display:flex;flex-direction:column;flex:1;background:var(--g5);overflow:hidden;height:100vh;height:-webkit-fill-available;}
+/* HEADER */
+.hdr{background:var(--g1);padding:env(safe-area-inset-top,12px) 18px 12px;padding-top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.hdr-brand{display:flex;align-items:center;gap:8px;}
+.hdr-dot{width:32px;height:32px;background:var(--g3);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.hdr-dot i{font-size:17px;color:white;}
+.hdr-name{color:white;font-size:16px;font-weight:600;letter-spacing:-0.3px;}
+.hdr-sub{color:#86efac;font-size:10px;}
+.cart-pill{background:rgba(255,255,255,0.12);border:0.5px solid rgba(255,255,255,0.2);border-radius:20px;padding:6px 12px;color:white;font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.cbadge{background:var(--g3);color:var(--g1);border-radius:50%;width:19px;height:19px;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:700;}
+/* CONTENT */
+.content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.page{display:none;}
+.page.active{display:block;}
+/* BOTTOM NAV */
+.bnav{background:white;border-top:0.5px solid #d1fae5;display:flex;flex-shrink:0;padding-bottom:env(safe-area-inset-bottom,0px);}
+.nb{flex:1;padding:9px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;border:none;background:none;color:#94a3b8;font-size:10px;-webkit-tap-highlight-color:transparent;}
+.nb i{font-size:21px;}
+.nb.active{color:var(--g2);}
+
+/* HOME */
+.home-hero{position:relative;height:210px;overflow:hidden;background:linear-gradient(135deg,#166534,#16a34a);}
+.home-hero img{width:100%;height:100%;object-fit:cover;display:block;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:18px;}
+.hero-tag{display:inline-flex;align-items:center;gap:5px;background:var(--g3);color:var(--g1);border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;margin-bottom:8px;width:fit-content;}
+.hero-overlay h1{color:white;font-size:22px;font-weight:700;line-height:1.25;letter-spacing:-0.5px;text-shadow:0 1px 4px rgba(0,0,0,0.4);}
+.hero-overlay p{color:rgba(255,255,255,0.85);font-size:12px;margin-top:4px;}
+.home-cta-row{padding:14px 16px 0;}
+.home-cta{width:100%;background:var(--g2);color:white;border:none;border-radius:var(--r);padding:13px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent;}
+.sec{padding:16px;}
+.sec-lbl{font-size:11px;font-weight:700;color:var(--g2);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:12px;}
+.feat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.fc{background:white;border-radius:var(--r);padding:13px;border:0.5px solid #d1fae5;}
+.fc-ico{width:34px;height:34px;background:var(--g5);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;}
+.fc-ico i{font-size:17px;color:var(--g1);}
+.fc h3{font-size:12px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.fc p{font-size:11px;color:var(--muted);line-height:1.5;}
+
+/* BOX PAGE */
+.box-pg-hdr{padding:18px 16px 10px;}
+.box-pg-hdr h2{font-size:20px;font-weight:700;color:var(--text);letter-spacing:-0.4px;}
+.box-pg-hdr p{font-size:13px;color:var(--muted);margin-top:3px;}
+.boxes{padding:0 16px 20px;display:flex;flex-direction:column;gap:16px;}
+.bcard{background:white;border-radius:var(--r2);overflow:hidden;border:0.5px solid #d1fae5;}
+.bcard-img-wrap{width:100%;height:155px;overflow:hidden;background:#e2e8f0;}
+.bcard-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+.bcard-img-fallback{width:100%;height:155px;display:flex;align-items:center;justify-content:center;}
+.bcard-img-fallback.c-open{background:linear-gradient(135deg,#d1fae5,#a7f3d0);}
+.bcard-img-fallback.c-prem{background:linear-gradient(135deg,#fef3c7,#fde68a);}
+.bcard-img-fallback.c-myst{background:linear-gradient(135deg,#ede9fe,#ddd6fe);}
+.bcard-img-fallback.c-open i{font-size:56px;color:#15803d;}
+.bcard-img-fallback.c-prem i{font-size:56px;color:#b45309;}
+.bcard-img-fallback.c-myst i{font-size:56px;color:#6d28d9;}
+.bcard-body{padding:14px 16px;}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:600;margin-bottom:8px;}
+.ch-o{background:#dcfce7;color:#15803d;}
+.ch-p{background:#fef3c7;color:#b45309;}
+.ch-m{background:#ede9fe;color:#6d28d9;}
+.bcard-body h3{font-size:15px;font-weight:700;color:var(--text);margin-bottom:5px;}
+.bcard-body p{font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:13px;}
+.bcard-foot{display:flex;align-items:center;justify-content:space-between;}
+.bprice{font-size:22px;font-weight:800;color:var(--text);letter-spacing:-0.5px;}
+.bprice small{font-size:11px;font-weight:400;color:var(--muted);}
+.abtn{border:none;border-radius:var(--r);padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px;-webkit-tap-highlight-color:transparent;}
+.ab-o{background:var(--g2);color:white;}
+.ab-p{background:#f59e0b;color:white;}
+.ab-m{background:#8b5cf6;color:white;}
+
+/* CART */
+.cart-pg{padding:18px 16px;}
+.cart-pg h2{font-size:20px;font-weight:700;color:var(--text);letter-spacing:-0.4px;margin-bottom:16px;}
+.cempty{text-align:center;padding:44px 20px;background:white;border-radius:var(--r2);border:0.5px solid #d1fae5;}
+.cempty i{font-size:52px;color:#bbf7d0;display:block;margin-bottom:10px;}
+.cempty p{font-size:14px;color:var(--muted);}
+.citem{display:flex;align-items:center;gap:12px;background:white;border-radius:var(--r);padding:13px;border:0.5px solid #d1fae5;margin-bottom:10px;}
+.cico{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cico i{font-size:22px;color:white;}
+.cico.open{background:var(--g2);}
+.cico.premium{background:#f59e0b;}
+.cico.mystery{background:#8b5cf6;}
+.cinfo{flex:1;}
+.cinfo h4{font-size:14px;font-weight:600;color:var(--text);}
+.cinfo span{font-size:13px;color:var(--g2);font-weight:500;}
+.cdel{background:none;border:none;color:#cbd5e1;cursor:pointer;padding:4px;}
+.ctotal-card{background:var(--g1);border-radius:var(--r2);padding:18px;margin-top:6px;}
+.ctotal-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;}
+.ctotal-row span:first-child{color:#86efac;font-size:13px;}
+.ctotal-row span:last-child{color:white;font-size:24px;font-weight:800;letter-spacing:-0.5px;}
+.ctotal-sub{font-size:11px;color:#86efac;margin-bottom:16px;}
+.paybtn{width:100%;background:var(--g3);color:var(--g1);border:none;border-radius:var(--r);padding:14px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;}
+
+/* CHECKOUT */
+.chk-pg{padding:18px 16px 32px;}
+.chk-back{display:flex;align-items:center;gap:6px;background:none;border:none;color:var(--g2);font-size:13px;font-weight:500;cursor:pointer;margin-bottom:16px;padding:0;}
+.chk-pg h2{font-size:20px;font-weight:700;color:var(--text);letter-spacing:-0.4px;margin-bottom:4px;}
+.chk-pg>p{font-size:13px;color:var(--muted);margin-bottom:20px;}
+.chk-sec{margin-bottom:20px;}
+.chk-sec-title{font-size:12px;font-weight:700;color:var(--g1);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:10px;display:flex;align-items:center;gap:5px;}
+.chk-sec-title i{font-size:14px;}
+.chk-card{background:white;border-radius:var(--r);border:0.5px solid #d1fae5;padding:14px;display:flex;flex-direction:column;gap:10px;}
+.frow{display:flex;gap:10px;}
+.fgroup{display:flex;flex-direction:column;gap:4px;flex:1;}
+.fgroup label{font-size:11px;font-weight:600;color:var(--muted);}
+.fgroup input,.fgroup select{background:var(--g5);border:0.5px solid #bbf7d0;border-radius:8px;padding:9px 12px;font-size:13px;color:var(--text);outline:none;width:100%;-webkit-appearance:none;}
+.fgroup input:focus{border-color:var(--g2);}
+.pay-methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.pm{background:var(--g5);border:1.5px solid #d1fae5;border-radius:var(--r);padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;}
+.pm.sel{border-color:var(--g2);background:#f0fdf4;}
+.pm i{font-size:22px;color:var(--muted);}
+.pm.sel i{color:var(--g2);}
+.pm span{font-size:11px;font-weight:600;color:var(--muted);text-align:center;line-height:1.3;}
+.pm.sel span{color:var(--g1);}
+.order-sum{background:white;border-radius:var(--r);border:0.5px solid #d1fae5;overflow:hidden;}
+.os-item{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:0.5px solid #f0fdf4;font-size:13px;}
+.os-item:last-child{border-bottom:none;font-weight:700;font-size:14px;}
+.os-item span:first-child{color:var(--muted);}
+.os-item:last-child span:first-child{color:var(--text);}
+.submit-btn{width:100%;background:var(--g2);color:white;border:none;border-radius:var(--r);padding:15px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:6px;}
+.success-screen{display:none;flex-direction:column;align-items:center;justify-content:center;padding:50px 24px;text-align:center;min-height:400px;}
+.success-screen.show{display:flex;}
+.s-circle{width:72px;height:72px;background:var(--g4);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+.s-circle i{font-size:36px;color:var(--g2);}
+.success-screen h3{font-size:20px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.success-screen p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:24px;}
+
+/* FAQ */
+.faq-pg{padding:18px 16px 24px;}
+.faq-pg h2{font-size:20px;font-weight:700;color:var(--text);letter-spacing:-0.4px;margin-bottom:4px;}
+.faq-pg>p{font-size:13px;color:var(--muted);margin-bottom:18px;}
+.fi{background:white;border-radius:var(--r);border:0.5px solid #d1fae5;overflow:hidden;margin-bottom:9px;}
+.fq{width:100%;background:none;border:none;padding:13px 14px;text-align:left;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;line-height:1.4;}
+.fq i{color:var(--g3);font-size:15px;flex-shrink:0;transition:transform 0.2s;}
+.fq.open i{transform:rotate(180deg);}
+.fa{max-height:0;overflow:hidden;transition:max-height 0.25s ease;}
+.fa.open{max-height:200px;}
+.fa-in{padding:0 14px 13px;font-size:12px;color:var(--muted);line-height:1.7;border-top:0.5px solid #f0fdf4;}
+
+/* PWA install banner */
+.install-banner{background:var(--g1);color:white;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;flex-shrink:0;}
+.install-banner span{flex:1;line-height:1.4;}
+.install-banner b{color:var(--g3);}
+.install-x{background:none;border:none;color:rgba(255,255,255,0.6);font-size:18px;cursor:pointer;padding:0 0 0 8px;line-height:1;}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- PWA install hint (iOS) -->
+  <div class="install-banner" id="install-banner">
+    <span>📱 <b>ホーム画面に追加：</b> Safari で開いて「共有 → ホーム画面に追加」</span>
+    <button class="install-x" onclick="document.getElementById('install-banner').style.display='none'">✕</button>
+  </div>
+
+  <div class="hdr">
+    <div class="hdr-brand">
+      <div class="hdr-dot"><i class="ti ti-leaf"></i></div>
+      <div><div class="hdr-name">奥出雲＋</div><div class="hdr-sub">Oku-Izumo Shop</div></div>
+    </div>
+    <button class="cart-pill" onclick="goPage('cart')">
+      <i class="ti ti-shopping-cart" style="font-size:15px"></i>
+      <div class="cbadge" id="cbadge">0</div>
+    </button>
+  </div>
+
+  <div class="content">
+    <!-- HOME -->
+    <div class="page active" id="page-home">
+      <div class="home-hero">
+        <img src="https://ma-lima24218.shimade.ac.jp/oku+/oku1.jpg" alt="奥出雲の風景" onerror="this.style.display='none'">
+        <div class="hero-overlay">
+          <div class="hero-tag"><i class="ti ti-leaf" style="font-size:11px"></i> 奥出雲の特産品</div>
+          <h1>地元の魅力を、<br>あなたの手元へ。</h1>
+          <p>厳選されたギフトボックスで奥出雲を体験</p>
+        </div>
+      </div>
+      <div class="home-cta-row">
+        <button class="home-cta" onclick="goPage('box')"><i class="ti ti-package" style="font-size:16px"></i> ボックスを見る</button>
+      </div>
+      <div class="sec">
+        <div class="sec-lbl">特徴</div>
+        <div class="feat-grid">
+          <div class="fc"><div class="fc-ico"><i class="ti ti-star"></i></div><h3>こだわりの品</h3><p>地元でしか手に入らない厳選商品</p></div>
+          <div class="fc"><div class="fc-ico"><i class="ti ti-users"></i></div><h3>地域とのつながり</h3><p>地元の人々と共に届ける</p></div>
+          <div class="fc"><div class="fc-ico"><i class="ti ti-heart"></i></div><h3>丁寧な梱包</h3><p>心温まる体験をお届け</p></div>
+          <div class="fc"><div class="fc-ico"><i class="ti ti-truck-delivery"></i></div><h3>3〜5営業日</h3><p>迅速かつ安全な配送</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOX -->
+    <div class="page" id="page-box">
+      <div class="box-pg-hdr"><h2>ボックス一覧</h2><p>3種類のギフトボックスから選ぼう</p></div>
+      <div class="boxes">
+        <div class="bcard">
+          <div class="bcard-img-wrap">
+            <img src="https://ma-lima24218.shimade.ac.jp/oku+/images/boxfutsu.jpg" alt="オープンボックス" onerror="this.parentNode.innerHTML='<div class=\'bcard-img-fallback c-open\'><i class=\'ti ti-package\'></i></div>'">
+          </div>
+          <div class="bcard-body">
+            <div class="chip ch-o"><i class="ti ti-package" style="font-size:11px"></i> オープン</div>
+            <h3>オープンボックス</h3>
+            <p>クッキー、ドライフルーツ、野菜チップスなど奥出雲の特産品入り。手軽に楽しめるギフトです。</p>
+            <div class="bcard-foot">
+              <div class="bprice">¥4,000<small> 税込</small></div>
+              <button class="abtn ab-o" onclick="addCart('オープンボックス',4000,'open')"><i class="ti ti-plus" style="font-size:13px"></i> 追加</button>
+            </div>
+          </div>
+        </div>
+        <div class="bcard">
+          <div class="bcard-img-wrap">
+            <img src="https://ma-lima24218.shimade.ac.jp/oku+/images/premiumbox.jpg" alt="プレミアムボックス" onerror="this.parentNode.innerHTML='<div class=\'bcard-img-fallback c-prem\'><i class=\'ti ti-crown\'></i></div>'">
+          </div>
+          <div class="bcard-body">
+            <div class="chip ch-p"><i class="ti ti-crown" style="font-size:11px"></i> プレミアム</div>
+            <h3>プレミアムボックス</h3>
+            <p>職人ハンドメイド雑貨、季節限定高級食材、非売品グッズを厳選。ここでしか手に入らない特別ボックス。</p>
+            <div class="bcard-foot">
+              <div class="bprice">¥10,000<small> 税込</small></div>
+              <button class="abtn ab-p" onclick="addCart('プレミアムボックス',10000,'premium')"><i class="ti ti-plus" style="font-size:13px"></i> 追加</button>
+            </div>
+          </div>
+        </div>
+        <div class="bcard">
+          <div class="bcard-img-wrap">
+            <img src="https://ma-lima24218.shimade.ac.jp/oku+/images/mysteriousbox.jpg" alt="ミステリーボックス" onerror="this.parentNode.innerHTML='<div class=\'bcard-img-fallback c-myst\'><i class=\'ti ti-gift\'></i></div>'">
+          </div>
+          <div class="bcard-body">
+            <div class="chip ch-m"><i class="ti ti-gift" style="font-size:11px"></i> ミステリー</div>
+            <h3>ミステリーボックス</h3>
+            <p>中身が届くまで分からないシークレットボックス。プレミアムアイテムが必ず1つ含まれています！</p>
+            <div class="bcard-foot">
+              <div class="bprice">¥7,000<small> 税込</small></div>
+              <button class="abtn ab-m" onclick="addCart('ミステリーボックス',7000,'mystery')"><i class="ti ti-plus" style="font-size:13px"></i> 追加</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CART -->
+    <div class="page" id="page-cart">
+      <div class="cart-pg">
+        <h2>カート</h2>
+        <div id="cempty" class="cempty"><i class="ti ti-shopping-cart-off"></i><p>まだ商品が入っていません</p></div>
+        <div id="citems"></div>
+        <div id="ctotalblock" style="display:none">
+          <div class="ctotal-card">
+            <div class="ctotal-row"><span>合計金額</span><span id="tprice">¥0</span></div>
+            <div class="ctotal-sub">送料無料 · 税込</div>
+            <button class="paybtn" onclick="goPage('checkout')"><i class="ti ti-credit-card" style="font-size:16px"></i> 購入手続きへ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHECKOUT -->
+    <div class="page" id="page-checkout">
+      <div class="chk-pg" id="chk-form-view">
+        <button class="chk-back" onclick="goPage('cart')"><i class="ti ti-arrow-left" style="font-size:14px"></i> カートに戻る</button>
+        <h2>お支払い</h2>
+        <p>配送先と支払い方法を入力してください</p>
+        <div class="chk-sec">
+          <div class="chk-sec-title"><i class="ti ti-map-pin"></i> 配送先</div>
+          <div class="chk-card">
+            <div class="fgroup"><label>お名前</label><input type="text" placeholder="山田 太郎"></div>
+            <div class="fgroup"><label>郵便番号</label><input type="text" placeholder="〒 000-0000"></div>
+            <div class="fgroup"><label>住所</label><input type="text" placeholder="島根県仁多郡奥出雲町..."></div>
+            <div class="frow">
+              <div class="fgroup"><label>電話番号</label><input type="tel" placeholder="090-0000-0000"></div>
+              <div class="fgroup"><label>メール</label><input type="email" placeholder="example@email.com"></div>
+            </div>
+          </div>
+        </div>
+        <div class="chk-sec">
+          <div class="chk-sec-title"><i class="ti ti-wallet"></i> お支払い方法</div>
+          <div class="pay-methods">
+            <div class="pm sel" id="pm-card" onclick="selPay('card')"><i class="ti ti-credit-card"></i><span>クレジット<br>カード</span></div>
+            <div class="pm" id="pm-paypay" onclick="selPay('paypay')"><i class="ti ti-device-mobile-payment"></i><span>PayPay</span></div>
+            <div class="pm" id="pm-konbini" onclick="selPay('konbini')"><i class="ti ti-building-store"></i><span>コンビニ<br>払い</span></div>
+            <div class="pm" id="pm-bank" onclick="selPay('bank')"><i class="ti ti-building-bank"></i><span>銀行<br>振込</span></div>
+          </div>
+        </div>
+        <div id="card-fields" class="chk-sec">
+          <div class="chk-sec-title"><i class="ti ti-lock"></i> カード情報</div>
+          <div class="chk-card">
+            <div class="fgroup"><label>カード番号</label><input type="text" placeholder="0000 0000 0000 0000" maxlength="19"></div>
+            <div class="frow">
+              <div class="fgroup"><label>有効期限</label><input type="text" placeholder="MM / YY" maxlength="7"></div>
+              <div class="fgroup"><label>セキュリティコード</label><input type="text" placeholder="CVV" maxlength="4"></div>
+            </div>
+            <div class="fgroup"><label>カード名義</label><input type="text" placeholder="TARO YAMADA"></div>
+          </div>
+        </div>
+        <div class="chk-sec">
+          <div class="chk-sec-title"><i class="ti ti-receipt"></i> 注文内容</div>
+          <div class="order-sum" id="order-sum"></div>
+        </div>
+        <button class="submit-btn" onclick="submitOrder()"><i class="ti ti-check" style="font-size:16px"></i> 注文を確定する</button>
+      </div>
+      <div class="success-screen" id="success-screen">
+        <div class="s-circle"><i class="ti ti-check"></i></div>
+        <h3>ご注文ありがとうございます！</h3>
+        <p>ご注文を受け付けました。<br>3〜5営業日以内に発送いたします。<br>確認メールをお送りしました。</p>
+        <button class="home-cta" onclick="resetApp()" style="width:100%;justify-content:center;"><i class="ti ti-home" style="font-size:15px"></i> ホームに戻る</button>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="page" id="page-faq">
+      <div class="faq-pg">
+        <h2>よくある質問</h2>
+        <p>お困りの場合はご確認ください</p>
+        <div class="fi"><button class="fq" onclick="tFaq(this)">このサイトは何を提供していますか？<i class="ti ti-chevron-down"></i></button><div class="fa"><div class="fa-in">奥出雲に関するユニークなボックス（オープン、プレミアム、ミステリー）を購入・閲覧できます。</div></div></div>
+        <div class="fi"><button class="fq" onclick="tFaq(this)">配送にはどのくらい時間がかかりますか？<i class="ti ti-chevron-down"></i></button><div class="fa"><div class="fa-in">通常、ご注文から3〜5営業日以内に発送いたします。</div></div></div>
+        <div class="fi"><button class="fq" onclick="tFaq(this)">支払い方法は何がありますか？<i class="ti ti-chevron-down"></i></button><div class="fa"><div class="fa-in">クレジットカード、コンビニ払い、PayPay、銀行振込がご利用いただけます。</div></div></div>
+        <div class="fi"><button class="fq" onclick="tFaq(this)">ボックスの内容は毎回変わりますか？<i class="ti ti-chevron-down"></i></button><div class="fa"><div class="fa-in">はい、季節やイベントによって内容が変わります。サプライズをお楽しみください！</div></div></div>
+        <div class="fi"><button class="fq" onclick="tFaq(this)">ミステリーボックスとは何ですか？<i class="ti ti-chevron-down"></i></button><div class="fa"><div class="fa-in">購入者のみが中身を知ることができる特別な限定ボックスです。プレミアムアイテムが必ず1つ入っています。</div></div></div>
+        <div class="fi"><button class="fq" onclick="tFaq(this)">返品・交換はできますか？<i class="ti ti-chevron-down"></i></button><div class="fa"><div class="fa-in">商品到着後7日以内にご連絡ください。未開封の場合に限り返品・交換を承ります。</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bnav">
+    <button class="nb active" id="nav-home" onclick="goPage('home')"><i class="ti ti-home"></i>ホーム</button>
+    <button class="nb" id="nav-box" onclick="goPage('box')"><i class="ti ti-package"></i>ボックス</button>
+    <button class="nb" id="nav-cart" onclick="goPage('cart')"><i class="ti ti-shopping-cart"></i>カート</button>
+    <button class="nb" id="nav-faq" onclick="goPage('faq')"><i class="ti ti-help-circle"></i>FAQ</button>
+  </div>
+</div>
+
+<script>
+let cart=[];
+let payMethod='card';
+const ICONS={open:'ti-package',premium:'ti-crown',mystery:'ti-gift'};
+
+function goPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+n).classList.add('active');
+  const nb=document.getElementById('nav-'+n);
+  if(nb)nb.classList.add('active');
+  if(n==='checkout')renderOrderSummary();
+  document.querySelector('.content').scrollTop=0;
+}
+
+function addCart(name,price,type){
+  cart.push({name,price,type});
+  renderCart();
+  goPage('cart');
+}
+
+function delItem(i){cart.splice(i,1);renderCart();}
+
+function renderCart(){
+  const n=cart.length;
+  document.getElementById('cbadge').textContent=n;
+  const empty=document.getElementById('cempty');
+  const items=document.getElementById('citems');
+  const total=document.getElementById('ctotalblock');
+  if(n===0){empty.style.display='block';items.innerHTML='';total.style.display='none';}
+  else{
+    empty.style.display='none';total.style.display='block';
+    items.innerHTML=cart.map((c,i)=>`
+      <div class="citem">
+        <div class="cico ${c.type}"><i class="ti ${ICONS[c.type]}"></i></div>
+        <div class="cinfo"><h4>${c.name}</h4><span>¥${c.price.toLocaleString()}</span></div>
+        <button class="cdel" onclick="delItem(${i})"><i class="ti ti-trash" style="font-size:16px"></i></button>
+      </div>`).join('');
+    document.getElementById('tprice').textContent='¥'+cart.reduce((a,b)=>a+b.price,0).toLocaleString();
+  }
+}
+
+function selPay(m){
+  payMethod=m;
+  ['card','paypay','konbini','bank'].forEach(k=>{
+    document.getElementById('pm-'+k).classList.toggle('sel',k===m);
+  });
+  document.getElementById('card-fields').style.display=m==='card'?'block':'none';
+}
+
+function renderOrderSummary(){
+  const el=document.getElementById('order-sum');
+  const sum=cart.reduce((a,b)=>a+b.price,0);
+  el.innerHTML=cart.map(c=>`<div class="os-item"><span>${c.name}</span><span>¥${c.price.toLocaleString()}</span></div>`).join('')+
+    `<div class="os-item"><span>送料</span><span>無料</span></div>`+
+    `<div class="os-item"><span>合計</span><span>¥${sum.toLocaleString()}</span></div>`;
+}
+
+function submitOrder(){
+  document.getElementById('chk-form-view').style.display='none';
+  document.getElementById('success-screen').classList.add('show');
+}
+
+function resetApp(){
+  cart=[];renderCart();
+  document.getElementById('chk-form-view').style.display='block';
+  document.getElementById('success-screen').classList.remove('show');
+  goPage('home');
+}
+
+function tFaq(btn){
+  const ans=btn.nextElementSibling;
+  const was=ans.classList.contains('open');
+  document.querySelectorAll('.fa,.fq').forEach(e=>e.classList.remove('open'));
+  if(!was){ans.classList.add('open');btn.classList.add('open');}
+}
+
+selPay('card');
+
+// Hide install banner if already installed as PWA
+if(window.navigator.standalone)document.getElementById('install-banner').style.display='none';
+</script>
+</body>
+</html>
